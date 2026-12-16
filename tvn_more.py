@@ -349,7 +349,7 @@ def frame(base, v, bi, t):
     elif T == 'multi':
         cs = sc['cards']; n = len(cs); hh = min(330, 1250 // n)
         for i, c in enumerate(cs[:sc['n']]):
-            card(img, 90, 220 + i * (hh + 20), 900, hh, c['y'], [(c['l'], c['v'], '$')], c['v'], now=(i == n - 1), prog=min(1.0, t / 1.0) if i == sc['n'] - 1 and bi > 0 else 1.0)
+            card(img, 90, 220 + i * (hh + 20), 900, hh, c['y'], [(c['l'], c['v'], '$')], c['v'], now=(i == n - 1), prog=min(1.0, t / 1.0) if i == sc['n'] - 1 and bi > 0 and v['scenes'][bi - 1].get('n') != sc['n'] else 1.0)   # kart yalnız geldiği sahnede yazılır
     elif T == 'chart':
         chart(img, d, sc, t)
     elif T == 'opts':
@@ -412,7 +412,7 @@ def render(v, mp4):
                         '-ar', '24000', '-ac', '1', '-c:a', 'pcm_s16le', str(w)], check=True)
         auds.append(w); durs.append(tvn.dur(w))
     lst = tmp / 'a.txt'; lst.write_text(''.join(f"file '{a}'\n" for a in auds))
-    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'concat', '-safe', '0', '-i', str(lst), '-ar', '44100', '-ac', '2', str(tmp / 'voice.wav')], check=True)
+    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'concat', '-safe', '0', '-i', str(lst), '-af', 'loudnorm=I=-15:TP=-1.5:LRA=11', '-ar', '44100', '-ac', '2', str(tmp / 'voice.wav')], check=True)
     base = tvn.background(*([head_of(v)] if head_of(v) else []))
     p_ = subprocess.Popen(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-',
                            '-i', str(tmp / 'voice.wav'), '-c:v', 'libx264', '-preset', 'medium', '-crf', '20', '-pix_fmt', 'yuv420p',

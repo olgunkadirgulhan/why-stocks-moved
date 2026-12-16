@@ -379,7 +379,7 @@ def render(v, mp4):
                         '-c:a', 'pcm_s16le', str(w)], check=True)
         auds.append(w); durs.append(dur(w))
     lst = tmp / 'a.txt'; lst.write_text(''.join(f"file '{a}'\n" for a in auds))
-    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'concat', '-safe', '0', '-i', str(lst), '-ar', '44100', '-ac', '2', str(tmp / 'voice.wav')], check=True)
+    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'concat', '-safe', '0', '-i', str(lst), '-af', 'loudnorm=I=-15:TP=-1.5:LRA=11', '-ar', '44100', '-ac', '2', str(tmp / 'voice.wav')], check=True)
     base = background(*([f"$100 FROM {v['key'][1]}"] if v['fmt'] == 'dollar' else []))
     p = subprocess.Popen(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-',
                           '-i', str(tmp / 'voice.wav'), '-c:v', 'libx264', '-preset', 'medium', '-crf', '20', '-pix_fmt', 'yuv420p',
