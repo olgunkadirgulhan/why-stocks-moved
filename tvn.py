@@ -104,7 +104,9 @@ def pick(state, rnd, fmt=None):
     done = {json.dumps(d['key']) for d in state.get('done', [])}
     last_fmts = [d['fmt'] for d in state.get('done', [])][-3:]
     import tvn_more as TM
-    fmts = ['item', 'dollar', 'basket', 'wage', 'race', 'trio'] + TM.KURGU
+    # 2026-12-16: kanal canlandırma testi (14 gün, günde 1): sadece en iyi giden kısa "o yılın fiyatı → bugünün fiyatı" formatları
+    # (en iyileri 1.0-1.1K). Sonuç: medyan >500 → devam. --format ile hepsi hâlâ denenebilir.
+    fmts = ['dollar', 'yearquiz', 'decades', 'coffeeyear', 'birthyear']
     kw = fmt_weights(state)
     for _ in range(3000):
         pool = [x for x in fmts if x not in last_fmts] or fmts
