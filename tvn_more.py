@@ -304,13 +304,44 @@ def pills(d, opts, r, y0=1420):
         d.text((x + w // 2, y0 + 60), o, font=font(DISP, 66 if len(o) < 9 else 46), fill=INK, anchor='mm')
 
 
+# 2026-12-16: ekranda ürün hiç görünmüyordu → büyük ürün emojileri (Noto, SIL OFL) + videonun kendi başlığı
+def items_of(v):
+    k, kg = v['key'], v['fmt']
+    if kg == 'coffeeyear': return ['coffee']
+    if kg == 'decades': return [k[1]]
+    if kg == 'yearquiz': return [x for x in ['eggs', 'bread', 'gas', 'milk', 'coffee', 'beef'] if k[1] in PRICES[x]['years']][:3]
+    if kg == 'birthyear': return [x for x in ['eggs', 'gas', 'bread', 'coffee'] if k[1] in PRICES[x]['years']][:3]
+    return []
+
+
+def head_of(v):
+    k, kg = v['key'], v['fmt']
+    return {'coffeeyear': 'A YEAR OF COFFEE', 'yearquiz': 'GUESS THE YEAR', 'birthyear': f'BORN IN {k[1]}?',
+            'decades': f'{NAME(k[1]).upper()}: THEN VS NOW' if kg == 'decades' else ''}.get(kg)
+
+
+def show_items(img, v, sc, bi, t):
+    its = items_of(v); T = sc['t']
+    if not its: return
+    if T == 'big': cy, sz = 1425, 290
+    elif T == 'rec' and not sc.get('now'): cy, sz = 1230, 230
+    elif T == 'multi' and sc['n'] < len(sc['cards']): cy, sz = 1480, 330
+    else: return
+    import shortkit as K
+    pop = max(0.05, tvn.back(t / 0.45)) if bi == 0 else 1.0
+    for i, it in enumerate(its):
+        e = K.emoji_img(PRICES[it]['emoji'], max(8, int(sz * pop)))
+        x = W / 2 + (i - (len(its) - 1) / 2) * (sz + 70)
+        img.paste(e, (int(x - e.width / 2), int(cy - e.height / 2)), e)
+
+
 def frame(base, v, bi, t):
     img = base.copy(); d = ImageDraw.Draw(img); sc = v['scenes'][bi]; T = sc['t']; a = ease(t / 0.7) if sc.get('anim') else 1.0
     if T == 'rec':
         lines = sc['lines']; h = 230 + (100 if len(lines) <= 2 else 78) * len(lines) + 110
         card(img, 90, 260, 900, h, sc['year'], lines, sum(x for _, x, _ in lines), prog=min(1.0, t / 1.2) if bi == 0 else 1.0)
         if sc.get('opts'): pills(d, sc['opts'], sc.get('r'))
-        if sc.get('now'): d.text((W // 2, 1300), f"TODAY: {money(sc['now'])}", font=font(DISP, 96), fill=RED, anchor='mm')
+        if sc.get('now'): d.text((W // 2, 1300), f"TODAY: {money(sc['now'])}", font=font(DISP, 96), fill=YEL, anchor='mm')
     elif T == 'pair':
         n = len(sc['l0']); h = 230 + (100 if n <= 2 else 78) * n + 110
         card(img, 90, 230, 900, h, sc['y0'], sc['l0'], sum(x for _, x, _ in sc['l0']))
@@ -349,6 +380,7 @@ def frame(base, v, bi, t):
             x = 110 + i * 440; on = sc.get('r') == i
             d.rounded_rectangle([x, 1000, x + 420, 1150], radius=75, fill=(GREEN if on else PAPER), outline=INK, width=5)
             d.text((x + 210, 1075), o, font=font(DISP, 90), fill=PAPER if on else INK, anchor='mm')
+    show_items(img, v, sc, bi, t)
     if sc.get('cta'):
         d.rounded_rectangle([90, 1600, 990, 1740], radius=40, fill=YEL)
         d.text((W // 2, 1670), sc['cta'], font=font(DISP, 90 if len(sc['cta']) < 18 else 70), fill=INK, anchor='mm')
@@ -381,7 +413,7 @@ def render(v, mp4):
         auds.append(w); durs.append(tvn.dur(w))
     lst = tmp / 'a.txt'; lst.write_text(''.join(f"file '{a}'\n" for a in auds))
     subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'concat', '-safe', '0', '-i', str(lst), '-ar', '44100', '-ac', '2', str(tmp / 'voice.wav')], check=True)
-    base = tvn.background()
+    base = tvn.background(*([head_of(v)] if head_of(v) else []))
     p_ = subprocess.Popen(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-',
                            '-i', str(tmp / 'voice.wav'), '-c:v', 'libx264', '-preset', 'medium', '-crf', '20', '-pix_fmt', 'yuv420p',
                            '-c:a', 'aac', '-b:a', '160k', '-shortest', '-movflags', '+faststart', str(mp4)], stdin=subprocess.PIPE)

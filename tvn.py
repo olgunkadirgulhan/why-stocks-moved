@@ -257,12 +257,14 @@ def back(x):
     return 1 + (c + 1) * v ** 3 + c * v ** 2
 
 
-def background():
+def background(head='THEN  vs  NOW'):
     img = Image.new('RGB', (W, H), BG); d = ImageDraw.Draw(img)
     for y in range(0, H, 6):
         d.line([(0, y), (W, y)], fill=tuple(int(a + (b - a) * y / H) for a, b in zip(BG, BG2)))
     for x in range(0, W, 60): d.line([(x, 0), (x, H)], fill=(255, 255, 255, 8) if False else (22, 62, 70), width=1)
-    d.text((W // 2, 120), 'THEN  vs  NOW', font=font(DISP, 120), fill=YEL, anchor='mm')
+    fs = 130   # 2026-12-16: başlık videonun sorusu (eskiden her videoda 'THEN vs NOW' yazıyordu)
+    while d.textlength(head, font=font(DISP, fs)) > 980: fs -= 4
+    d.text((W // 2, 120), head, font=font(DISP, fs), fill=YEL, anchor='mm')
     d.text((W // 2, 1830), 'Data: U.S. Bureau of Labor Statistics', font=font(MONO, 30), fill=(150, 185, 190), anchor='mm')
     return img
 
@@ -378,7 +380,7 @@ def render(v, mp4):
         auds.append(w); durs.append(dur(w))
     lst = tmp / 'a.txt'; lst.write_text(''.join(f"file '{a}'\n" for a in auds))
     subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'concat', '-safe', '0', '-i', str(lst), '-ar', '44100', '-ac', '2', str(tmp / 'voice.wav')], check=True)
-    base = background()
+    base = background(*([f"$100 FROM {v['key'][1]}"] if v['fmt'] == 'dollar' else []))
     p = subprocess.Popen(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-',
                           '-i', str(tmp / 'voice.wav'), '-c:v', 'libx264', '-preset', 'medium', '-crf', '20', '-pix_fmt', 'yuv420p',
                           '-c:a', 'aac', '-b:a', '160k', '-shortest', '-movflags', '+faststart', str(mp4)], stdin=subprocess.PIPE)
