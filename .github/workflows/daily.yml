@@ -38,9 +38,14 @@ permissions:
 
 jobs:
   produce:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 150
+    runs-on: ubuntu-24.04   # 3D: software GPU, about 1 minute of work per second of video
+    timeout-minutes: 200
     env:
+      ENGINE3D: ${{ vars.ENGINE3D }}
+      ENGINE3D_FROM: ${{ vars.ENGINE3D_FROM }}
+      FS_EMAIL: ${{ secrets.FS_EMAIL }}
+      FS_PW: ${{ secrets.FS_PW }}
+      KALITE: "1080,1,24"
       CONTENT_LANG: ${{ vars.CONTENT_LANG || 'en' }}
       LLM_BACKEND: gemini,groq,anthropic
       LLM_CREATIVE_BACKEND: gemini,groq,anthropic
@@ -70,6 +75,8 @@ jobs:
 
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
 
       - name: Already produced today?
         id: guard
@@ -116,6 +123,8 @@ jobs:
           git clone --depth 1 https://github.com/Ootto-AI/claude-content-skills.git vendor/claude-content-skills
           pip install --disable-pip-version-check --extra-index-url https://download.pytorch.org/whl/cpu -U -r requirements.txt
 
+      - if: vars.ENGINE3D && vars.ENGINE3D != 'off'
+        run: npm i --no-save --no-audit --no-fund playwright@1.56   # 3D engine runs in the preinstalled Chrome
       - name: Produce and publish
         if: steps.guard.outputs.skip != '1'
         run: |

@@ -427,7 +427,9 @@ def main():
         else:
             raise SystemExit('25 denemede yeni başlık bulunamadı')
         log(f'[tvn] {f} {key} → {v["title"]}')
-        mp4 = (TM.render if f in TM.KURGU else render)(v, OUT / f'{datetime.date.today()}_{i}.mp4')
+        from studio3d import show   # 3D characters (Fennec Studio engine); None → the old look
+        out = OUT / f'{datetime.date.today()}_{i}.mp4'
+        mp4 = show.render(sys.modules[__name__], TM, v, out, len(state.get('done', []))) or (TM.render if f in TM.KURGU else render)(v, out)
         if DRY:
             log(f'  [dry-run] {mp4}'); continue
         from daily_viral import publish_time, SLOTS
