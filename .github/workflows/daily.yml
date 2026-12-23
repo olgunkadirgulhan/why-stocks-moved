@@ -39,7 +39,7 @@ permissions:
 jobs:
   produce:
     runs-on: ubuntu-24.04   # 3D: software GPU, about 1 minute of work per second of video
-    timeout-minutes: 200
+    timeout-minutes: 330
     env:
       ENGINE3D: ${{ vars.ENGINE3D }}
       ENGINE3D_FROM: ${{ vars.ENGINE3D_FROM }}

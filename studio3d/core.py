@@ -40,7 +40,7 @@ class Ep:
         s.d['resim'].append(dict(r=[p if isinstance(p, str) else s.pic(p) for p in pics], g=group) if pics else None)
 
 
-def make(ep, mp4, limit=9600):
+def make(ep, mp4, limit=17400):
     try:
         mp4 = Path(mp4); mp4.parent.mkdir(parents=True, exist_ok=True); n = len(ep.d['kart'])
         if not 3 <= n <= 30: raise ValueError(f'{n} lines')

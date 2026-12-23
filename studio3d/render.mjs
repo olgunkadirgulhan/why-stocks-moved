@@ -20,7 +20,7 @@ console.log('gpu',await p.evaluate(()=>{const g=document.createElement('canvas')
 await p.waitForFunction(()=>!document.getElementById('uret').disabled,null,{timeout:400000});console.log('ready',sn());
 const n=await p.evaluate(()=>document.querySelectorAll('#kart>li').length);if(n!==L.length)throw new Error('scene count '+n+' != '+L.length);
 await p.click('#uret');const iv=setInterval(async()=>console.log(sn(),(await p.innerText('#dur').catch(()=>'')).slice(0,80)),30000);
-await p.waitForFunction(()=>window.sonuc,null,{timeout:+(process.env.LIMIT_MS||9000000)});clearInterval(iv);
+await p.waitForFunction(()=>window.sonuc,null,{timeout:+(process.env.LIMIT_MS||17000000)});clearInterval(iv);
 const r=await p.evaluate(async()=>{const u=new Uint8Array(await sonuc.blob.arrayBuffer());let t='';for(let i=0;i<u.length;i+=32768)t+=String.fromCharCode(...u.subarray(i,i+32768));return{d:btoa(t),w:sonuc.w,s:sonuc.sesli}});
 if(FS_EMAIL&&!r.s)throw new Error('no voice in the video');
 fs.writeFileSync(OUT,Buffer.from(r.d,'base64'));console.log('done',sn(),'width',r.w,'voice',r.s);await b.close();
