@@ -1,65 +1,72 @@
-# Lessons (2026-12-21)
+# Lessons (2026-12-28)
 
 ## Retention
 (yeterli retention verisi yok)
 
 ## Audit (STOP / KEEP / TEST)
-### STOP
-*   **Broad Index Comparisons (Nasdaq vs. Dow):** Content comparing general market indices consistently underperforms. (Multiple: 0.17x)
-*   **Currency/Dollar News:** Updates on the USD or dollar strength attract minimal interest. (Multiple: 0.33x)
-*   **"The Statistic" Formula:** Posts using this specific formula failed to reach the median in every instance. (Multiple: 0.30x)
-*   **Apple-specific updates:** While other tech stocks soar, Apple-centric news has bottomed out. (Multiple: 0.13x)
+**KEEP**
+* **Gold Price Updates:** Consistently your highest performer (4.27x multiple).
+* **Direct Stock Comparisons:** Headlines pitting two giants against each other, e.g., "Amazon vs. Nvidia" (3.53x multiple) or "MSFT vs. NVDA" (2.57x multiple).
+* **Meta-Specific News:** Individual stock updates for Meta (2.8x multiple).
+* **Oil Sector Impact:** Specifically posts linking WTI drops to sector hits (2.77x multiple).
 
-### KEEP
-*   **Gold Price Alerts:** This is your strongest "signal" topic with massive reach. (Multiple: 4.27x)
-*   **Big Tech "Rally" Narratives (Amazon/Meta):** Posts focusing on individual tech giants gaining momentum are high outliers. (Multiples: 3.53x and 2.80x)
-*   **Stock vs. Stock Battles (MSFT beats NVDA):** Comparison formatting where one ticker "beats" another drives high views. (Multiple: 2.57x)
-*   **Oil & Commodity Volatility:** Specific updates on WTI oil drops perform significantly better than general market news. (Multiple: 2.77x)
-*   **High-Score Hooks (90+):** There is a direct correlation between your highest hook scores and your best-performing tech posts. (Multiple: 3.53x)
+**STOP**
+* **Apple/Tech Generalities:** Vague updates on Apple or "tech surges" (0.13x multiple).
+* **Nasdaq vs. Dow Summaries:** General market index comparisons (0.17x multiple).
+* **Dollar/Macro Trends:** Broad updates on the USD or commodity slides (0.33x multiple).
+* **"The Statistic" Formula:** Posts using this specific formula underperformed significantly compared to "The Question" (0.3x multiple).
 
-### TEST
-*   **SAVE Goal for Commodities:** Your highest multiples come from "SAVE" goal posts about Gold/Oil; double down on this pairing. (Multiple: 4.27x)
-*   **Nvidia as a "Leader" vs. "Laggard":** Nvidia news is volatile; test it specifically as a comparison point against other tech. (Multiple: 2.23x)
-*   **Contrarian Tech Moves:** Test more posts where a "boring" stock (Amazon) beats a "hyped" stock (Nvidia). (Multiple: 3.53x)
+**TEST**
+* **Specific Price Targets:** Titles including exact price goals (e.g., Tesla to $370) showed high volatility but peaked at a 2.0x multiple.
+* **High-Intensity Hooks:** Any post with a hook score of 91+ (currently averaging a 3.0x multiple).
+* **"SAVE" Goal Commodities:** Testing if copper or silver can replicate the success of Gold/Oil (range of 1.03x to 4.27x).
 
 ## Trends (TAKE / ADAPT / SIT OUT)
-Based on the last 7 days of performance data across the provided peer set, here is your trend analysis for **Finance Shorts.**
+Based on the last 7 days of performance data, here is your trend analysis for the finance niche.
 
 ### 1. FORMATS MOVING NOW
-*   **The "Household Name" Autopsy:** Taking a familiar brand/product and revealing a massive, hidden financial figure or "secret" strategy.
-    *   *Examples:* WSJ’s “Twinkies $5 Billion Problem” (113x multiple), CNBC’s “How Costco keeps gas so cheap” (35x multiple).
-    *   *Why it spreads:* It uses a "Pattern Interrupt." People think they know Twinkies or Costco, but they don't know the $5B or the "secret" behind the gas price.
-*   **The Definitive Tier-Ranking:** Using a "Best of" list to categorize financial tools or resources.
-    *   *Examples:* Graham Stephan’s “Ranking the Best Credit Cards” (45x multiple) and “Ranking the Best Money Books” (10x multiple).
-    *   *Why it spreads:* It’s high-utility and saves the viewer time. It triggers the "save" button for future reference.
-*   **The "Clock" Breakdown:** Explaining a complex technical concept with a hard time limit.
-    *   *Examples:* The Bald Trader’s “Candlestick Patterns Explained in 60 Seconds” (13x multiple).
-    *   *Why it spreads:* It promises high density of information with low time commitment.
+
+*   **The "Unexpected Math" Post-Mortem:** Taking a household brand and attaching a massive, specific dollar amount to a "problem" or "secret."
+    *   *Example:* WSJ’s "How Twinkies Became a $5 Billion Problem" (113x multiple).
+    *   *Why it spreads:* It uses a "Pattern Interrupt"—you know the brand, but you don't know the math.
+*   **The Definitive Tier List (The Superlative):** Rapid-fire ranking of financial products.
+    *   *Example:* Graham Stephan’s "Ranking the BEST Credit Cards" (45x multiple).
+    *   *Why it spreads:* High retention. People wait to see where their own card/choice ranks or to find the "winner."
+*   **The "How They Keep It Cheap" Mechanism:** Explaining the loss-leader strategy of famous companies.
+    *   *Example:* CNBC’s "How Costco keeps gas so cheap" (35x multiple).
+    *   *Why it spreads:* It provides a "Consumer Superpower"—the viewer feels smarter the next time they shop there.
+*   **The 60-Second Technical Speed-Run:** Explaining a complex trading or finance concept against a literal or implied clock.
+    *   *Example:* The Bald Trader’s "Candlestick Patterns Explained in 60 Seconds" (13x multiple).
+    *   *Why it spreads:* It promises high-value density with low time commitment.
 
 ### 2. THE ANGLE UNDERNEATH
-*   **The Autopsy:** **Intellectual Relief.** It explains a "glitch in the matrix" (why is gas so cheap?) that the viewer has noticed but never researched.
-*   **The Ranking:** **Status & Efficiency.** Viewers want to know they have the "best" card or book to feel like they are winning the financial game.
-*   **The Authority Signal:** **FOMO/Proof.** (e.g., Jensen Huang/Ray Dalio clips). Viewers watch because they are afraid of missing the "next big thing" that a billionaire already knows.
+
+*   **The Post-Mortem:** **Relief/Status.** "I now understand the hidden gears of the economy that others don't."
+*   **The Tier List:** **FOMO/Status.** "Am I using the 'Trash tier' card? I need the 'S-Tier' one."
+*   **The Mechanism:** **Trust/Proof.** "Now I know why this deal exists, so I can trust it (or exploit it)."
 
 ### 3. FIT FOR YOU
-*   **The "Household Name" Autopsy:** `TAKE IT`. This format has the highest "Multiple" (100x+) in your data. It builds massive authority and reaches a broad audience.
-*   **The Definitive Tier-Ranking:** `TAKE IT`. This is the "bread and butter" of finance content. It’s highly shareable and establishes you as the curator of truth.
-*   **The "They Said" Authority Clip:** `ADAPT IT`. Don't just repost Jensen Huang or Ray Dalio. Use their quote as a green screen background and explain *how* the viewer can actually use that info.
-*   **Fear-Based News (Plague scares/War):** `SIT IT OUT`. While Forbes got a 29x multiple on a "Russian Plague" short, this is "junk food" views. It doesn't build a financial brand; it builds a news-clipping brand.
 
-### 4. FIRST MOVE
-*   **For "The Autopsy":**
-    *   **Hook:** "Most people think [Brand] makes money selling [Product], but they’re actually losing [Dollar Amount] every single day."
-    *   **Opening Shot:** You holding the physical product (e.g., a Big Mac, a Starbucks cup, a Netflix login screen) with a giant red "-$5,000,000" text overlay.
-*   **For "The Ranking":**
-    *   **Hook:** "I spent 100 hours comparing every [Credit Card/Bank/Broker] on the market. Here are the only 3 that aren't a total rip-off."
-    *   **Opening Shot:** A fast-motion "scroll" through a spreadsheet or a pile of 10-15 credit cards being fanned out on a table.
+| Trend | Verdict | Reason |
+| :--- | :--- | :--- |
+| **Definitive Tier List** | **TAKE IT** | Highest engagement-to-effort ratio. Perfect for establishing your voice as the "Authority." |
+| **Unexpected Math** | **ADAPT IT** | Requires heavy research/editing. Use it only for your "Main Event" video of the week. |
+| **60-Second Speed-Run** | **TAKE IT** | Best for building a "Library" of searchable content that proves you know your stuff. |
+| **Celebrity News (Musk/Trump)** | **SIT IT OUT** | High volume, but the data shows Forbes/Yahoo dominate here. Hard to beat them on speed/access. |
+
+### 4. FIRST MOVE (For "TAKE IT" items)
+
+**For the Tier List (Ranking):**
+*   **Hook:** "Most people are losing $500 a year because they use a 'D-Tier' bank account. Here is every major bank ranked from S-Tier to Trash."
+*   **Opening Shot:** You, green-screened over a literal Tier List graphic with logos like Chase, Wells Fargo, and SoFi already in the bins.
+
+**For the 60-Second Speed-Run:**
+*   **Hook:** "You don't need a finance degree to read a stock chart. Here is every major candle pattern in under 60 seconds. Go."
+*   **Opening Shot:** A physical stopwatch entering the frame or a large digital countdown overlaying a complex chart.
 
 ### 5. FADING
-*   **Generic "Billionaire Tracking":** Clips of Elon Musk just "being a trillionaire" or receiving medals are seeing high raw views but lower "multiples" compared to specific business deep-dives. People are becoming desensitized to "Musk is rich" content; they want to know how *companies* operate or how *they* can get rich.
-*   **Simple Comparisons (SIP vs FD):** While still performing okay (12x), these are becoming "commodity" content. If you do a comparison, it needs a more aggressive hook than "which is better?" to stand out in this competitive week.
 
-**Ranked Priority for this week:**
-1. Household Autopsy (Broad reach)
-2. Tool Ranking (High saves)
-3. 60-Second Technical Explainer (High retention)
+*   **Generic "AI is the future" commentary:** While AI news is still big, the "Unclassified" AI videos in the data (like "AI bubble could burst") are seeing lower multiples (13x) compared to specific, actionable AI news (Jensen Huang’s 3 stocks). 
+*   **Vague "Wealth Building" Advice:** The "SIP vs FD" comparison (12x) is performing well, but it is being outperformed by hyper-specific "How [Brand] does [Action]" videos. Stop being general; get specific.
+
+**Rank by fit:** The **Tier List** is your strongest play this week—it’s high-multiple, high-authority, and creates "Save"able content.
